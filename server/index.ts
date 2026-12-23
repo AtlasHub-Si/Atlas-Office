@@ -29,6 +29,7 @@ import { claudeBinFrom, isExecutableFile, loadPty, PtyManager, type ScreenFactor
 import { loadHeadlessScreen } from './pty/screen';
 import { openMainAgent, SessionHistory } from './sources/history';
 import { HistorySet, SourceSet } from './sources/source';
+import { AtlasBotSource } from './sources/atlasbot';
 import { createPermissionRoutes } from './permissions/http';
 import { NEEDS_YOU, noticePush } from './push/notices';
 import { createPushRoutes } from './push/routes';
@@ -161,6 +162,7 @@ const codex = codexDirs.length
   ? new CodexSource({ accounts, office, dirs: codexDirs, env: process.env, home: config.home, onTurn: (a, t, open) => late.codexAppServer?.setTurnOpen(a, t, open) })
   : undefined;
 if (codex) agents.add(codex);
+if (process.env.HABBLAUD_ATLASBOT_DIR) agents.add(new AtlasBotSource({ office, dir: process.env.HABBLAUD_ATLASBOT_DIR }));
 // Fonte do Grok Build (CLI `grok`, sources/grok/): pastas ~/.grok* / GROK_HOME; HABBLAUD_GROK=0 desliga. Sem pasta, não entra.
 const grokDirs = config.grok ? discoverGrokDirs(process.env, config.home) : [];
 const grok = grokDirs.length ? new GrokSource({ accounts, office, dirs: grokDirs, env: process.env, home: config.home }) : undefined;
